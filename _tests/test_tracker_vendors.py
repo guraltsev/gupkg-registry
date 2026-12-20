@@ -13,7 +13,8 @@ Rules covered:
 - emacs takes the digest from GNU's sums file when it lists the archive, and otherwise goes on without one;
 - pidgin falls back to an older folder when the newest has no offline installer, and stops at the newest when it has one;
 - 7-Zip reads the x64 announcement whatever order x86, ARM64 and x64 appear in and refuses a page that has none;
-- winscp sends its browser User-Agent and Accept header on both page fetches.
+- winscp fetches its downloads page once, with its browser User-Agent and Accept header, and pins SourceForge's stable link
+  (winscp.net's own links carry an expiring token).
 
 Real: the registry's trackers, gupkg's services and regex worker process. Replaced: the network (``FakeSystem`` serves invented pages
 and the recorded cases). Out of scope: the live vendors, and how the providers work (gupkg's own tests).
@@ -290,17 +291,18 @@ def test_7zip_refuses_a_page_with_no_x64_announcement(system: FakeSystem, tmp_pa
         discover(system, tmp_path, "7zip")
 
 
-# -- winscp: browser headers on both fetches -----------------------------------------------------------------------
+# -- winscp: one browser page fetch, a stable download link ---------------------------------------------------------
 
 
-def test_winscp_sends_its_browser_headers_on_both_page_fetches(system: FakeSystem, tmp_path: Path) -> None:
-    """The downloads page and the file's own page are both requested with the browser User-Agent and Accept header of the tracker."""
+def test_winscp_pins_the_stable_sourceforge_link_after_one_browser_page_fetch(system: FakeSystem, tmp_path: Path) -> None:
+    """The downloads page is fetched once with the browser headers; the pin is SourceForge's stable link, not winscp.net's expiring one."""
     serve(system, "chain_winscp")
 
-    discover(system, tmp_path, "winscp")
+    result, pinned = discover(system, tmp_path, "winscp")
 
     pages = [r for r in system.request_log if r.url.startswith("https://winscp.net/")]
-    assert len(pages) == 2
-    for request in pages:
-        headers = {k.lower(): v for k, v in request.headers.items()}
-        assert "gupkg-update-check" in headers["user-agent"] and headers["accept"].startswith("text/html")
+    assert len(pages) == 1
+    headers = {k.lower(): v for k, v in pages[0].headers.items()}
+    assert "gupkg-update-check" in headers["user-agent"] and headers["accept"].startswith("text/html")
+    v = result.version
+    assert pinned.source.download_url == f"https://sourceforge.net/projects/winscp/files/WinSCP/{v}/WinSCP-{v}-Portable.zip/download"

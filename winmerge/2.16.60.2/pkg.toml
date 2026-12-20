@@ -1,0 +1,23 @@
+format = 2
+description = "Visual file and folder comparison and merge tool."
+project_url = "https://winmerge.org/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/WinMerge/winmerge/releases/download/v2.16.60.2/winmerge-2.16.60.2-x64-exe.zip"
+sha256 = "efffb5e08fa0e4fa8035ea57dac811a2d23927063baa6e63998fa8b621b27934"
+sha256_from = "github-digest"
+
+[[source.extract]]
+src = "WinMerge/"
+dest = ""
+
+[[shortcut]]
+name = "WinMerge"
+target = "$App\\WinMergeU.exe"
+description = "File and folder comparison"
+
+[[shim]]
+name = "winmerge"
+target = "$App\\WinMergeU.exe"
+type = "gui"

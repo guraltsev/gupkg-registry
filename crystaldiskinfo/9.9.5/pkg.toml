@@ -1,0 +1,19 @@
+format = 2
+description = "Disk health and S.M.A.R.T. monitor."
+project_url = "https://crystalmark.info/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://sourceforge.net/projects/crystaldiskinfo/files/9.9.5/CrystalDiskInfo9_9_5.zip/download"
+sha256 = "1a4cb60b54f721acd878046fd248e911718662450ec843c717d2608a7b5ce4d7"
+sha256_from = "registry"
+
+[[shortcut]]
+name = "Tools\\CrystalDiskInfo"
+target = "$App\\DiskInfo64.exe"
+description = "CrystalDiskInfo"
+
+[[shim]]
+name = "diskinfo"
+target = "$App\\DiskInfo64.exe"
+type = "gui"

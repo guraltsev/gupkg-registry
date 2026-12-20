@@ -1,0 +1,23 @@
+format = 2
+description = "Dynamic mathematics software, Classic 5 edition."
+project_url = "https://www.geogebra.org/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://download.geogebra.org/installers/5.4/GeoGebra-Windows-Portable-5-4-938-0.zip"
+sha256 = "34e9c89388ed03e26be8d15701160486a3cc9d138f412e97509e11820e8e12a4"
+sha256_from = "registry"
+
+[[source.extract]]
+src = "GeoGebra */"
+dest = ""
+
+[[shortcut]]
+name = "GeoGebra Classic 5"
+target = "$App\\GeoGebra.exe"
+description = "Dynamic mathematics software"
+
+[[shim]]
+name = "geogebra5"
+target = "$App\\GeoGebra.exe"
+type = "gui"

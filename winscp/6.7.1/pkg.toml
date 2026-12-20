@@ -1,0 +1,14 @@
+format = 2
+description = "Free SFTP, SCP, FTP, and WebDAV client."
+project_url = "https://winscp.net/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://sourceforge.net/projects/winscp/files/WinSCP/6.7.1/WinSCP-6.7.1-Portable.zip/download"
+sha256 = "e6d2f8e1249e41f3bf8638319bb9bd15a541a64720df0805cb0bebdedb5eda83"
+sha256_from = "registry"
+
+[[shortcut]]
+name = "WinSCP"
+target = "$App\\WinSCP.exe"
+description = "SFTP and FTP client"

@@ -1,0 +1,15 @@
+format = 2
+description = "Fast recursive search for patterns in files (rg), respecting .gitignore."
+project_url = "https://github.com/BurntSushi/ripgrep"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-pc-windows-msvc.zip"
+sha256 = "f418ae83e63046a94a7b5f3a44bf3a169f66e689164856ecee02547131c73931"
+sha256_from = "github-digest"
+strip = 1
+require = ["rg.exe"]
+
+[[shim]]
+name = "rg"
+target = "$App\\rg.exe"

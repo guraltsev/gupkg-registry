@@ -1,0 +1,15 @@
+format = 2
+description = "A cat clone with syntax highlighting and Git integration."
+project_url = "https://github.com/sharkdp/bat"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-pc-windows-msvc.zip"
+sha256 = "3c0b0a9765bd4679de82a1f2772c522025eea5a1de5f7b97c6fa119c25721b1b"
+sha256_from = "github-digest"
+strip = 1
+require = ["bat.exe"]
+
+[[shim]]
+name = "bat"
+target = "$App\\bat.exe"

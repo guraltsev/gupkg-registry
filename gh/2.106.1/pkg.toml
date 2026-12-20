@@ -1,0 +1,14 @@
+format = 2
+description = "GitHub's official command-line tool."
+project_url = "https://cli.github.com/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_windows_amd64.zip"
+sha256 = "13a7ffb0aee8d0a172a6749916dd6d7b6b5013d4c3b08ef0533c6be769f61425"
+sha256_from = "github-digest"
+require = ["bin/gh.exe"]
+
+[[shim]]
+name = "gh"
+target = "$App\\bin\\gh.exe"

@@ -1,0 +1,20 @@
+format = 2
+description = "High-performance dynamic programming language for technical computing."
+project_url = "https://julialang.org/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://julialang-s3.julialang.org/bin/winnt/x64/1.13/julia-1.13.4-win64.zip"
+sha256 = "ce956aa7c158be0e87be8b0857d950afab3b54e061e1b08f868087731d81417c"
+sha256_from = "vendor-sums"
+strip = 1
+
+[[shortcut]]
+name = "Julia"
+target = "$App\\bin\\julia.exe"
+working_dir = "%USERPROFILE%"
+description = "Julia REPL"
+
+[[shim]]
+name = "julia"
+target = "$App\\bin\\julia.exe"

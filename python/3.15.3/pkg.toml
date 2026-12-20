@@ -1,0 +1,27 @@
+format = 2
+description = "Python programming language, official embeddable distribution for 64-bit Windows."
+project_url = "https://www.python.org/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://www.python.org/ftp/python/3.15.3/python-3.15.3-embed-amd64.zip"
+sha256 = "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50"
+sha256_from = "registry"
+
+[[shortcut]]
+name = "Python"
+target = "$App\\python.exe"
+working_dir = "%USERPROFILE%"
+description = "Python interactive interpreter"
+
+[[path]]
+value = "$App\\Scripts"
+
+[[shim]]
+name = "python"
+target = "$App\\python.exe"
+
+[[shim]]
+name = "pythonw"
+target = "$App\\pythonw.exe"
+type = "gui"

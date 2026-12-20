@@ -4,7 +4,7 @@ project_url = "https://winscp.net/"
 modes = ["portable"]
 
 [source]
-download_url = "https://cdn.winscp.net/files/WinSCP-6.7-Portable.zip?secure=25SreypqVde4ZrHghmB53w==,1792911848"
+download_url = "https://sourceforge.net/projects/winscp/files/WinSCP/6.7/WinSCP-6.7-Portable.zip/download"
 sha256 = "fef88545873aca4b353ac322b1e2702f2feadf30758b713f5fc7e2bed60f7662"
 sha256_from = "registry"
 

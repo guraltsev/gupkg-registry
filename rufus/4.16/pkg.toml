@@ -1,0 +1,26 @@
+format = 2
+description = "Creates bootable USB drives."
+project_url = "https://rufus.ie/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe"
+sha256 = "8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc"
+sha256_from = "github-digest"
+kind = "exe"
+
+[[prepare]]
+
+[prepare.rename]
+from = "rufus-4.16p.exe"
+to = "rufus.exe"
+
+[[shortcut]]
+name = "Tools\\Rufus"
+target = "$App\\rufus.exe"
+description = "Bootable USB creator"
+
+[[shim]]
+name = "rufus"
+target = "$App\\rufus.exe"
+type = "gui"

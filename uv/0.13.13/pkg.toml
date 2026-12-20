@@ -1,0 +1,18 @@
+format = 2
+description = "Extremely fast Python package and project manager, written in Rust."
+project_url = "https://docs.astral.sh/uv/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-pc-windows-msvc.zip"
+sha256 = "b656d0fee47bfac6d2656743c74131b248aaadcfa7359fa0b0c05b07d8ed576a"
+sha256_from = "github-digest"
+require = ["uv.exe", "uvx.exe"]
+
+[[shim]]
+name = "uv"
+target = "$App\\uv.exe"
+
+[[shim]]
+name = "uvx"
+target = "$App\\uvx.exe"

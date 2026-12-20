@@ -1,0 +1,28 @@
+format = 2
+description = "Mozilla Thunderbird mail, calendar and news client."
+project_url = "https://www.thunderbird.net/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://archive.mozilla.org/pub/thunderbird/releases/162.0/win64/en-US/Thunderbird%20Setup%20162.0.exe"
+sha256 = "11fb2870b6709bc25ed8042d05f1eaf66d918cf3cc305bb672d421b7b9e65264"
+sha256_from = "vendor-sums"
+kind = "sfx"
+subdir = "core"
+require = ["thunderbird.exe"]
+
+[[shortcut]]
+name = "Thunderbird"
+target = "$App\\thunderbird.exe"
+description = "Mozilla Thunderbird mail client"
+
+[[shortcut]]
+name = "Thunderbird (profile manager)"
+target = "$App\\thunderbird.exe"
+arguments = "-P -no-remote"
+description = "Choose or create a Thunderbird profile"
+
+[[shim]]
+name = "thunderbird"
+target = "$App\\thunderbird.exe"
+type = "gui"

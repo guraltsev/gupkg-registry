@@ -1,0 +1,14 @@
+format = 2
+description = "Smarter cd command that learns your habits."
+project_url = "https://github.com/ajeetdsouza/zoxide"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0/zoxide-0.11.0-x86_64-pc-windows-msvc.zip"
+sha256 = "cfc6e70f4daa794502023f90eb810756e678e90c7c98d8b95e55c26daa25c6e8"
+sha256_from = "github-digest"
+require = ["zoxide.exe"]
+
+[[shim]]
+name = "zoxide"
+target = "$App\\zoxide.exe"

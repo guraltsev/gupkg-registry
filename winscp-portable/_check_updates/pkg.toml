@@ -3,19 +3,16 @@ description = "Free SFTP, SCP, FTP, and WebDAV client. (portable)"
 project_url = "https://winscp.net/"
 modes = ["portable"]
 
-# The download page names the portable ZIP; the file's own page then issues a short-lived mirror link.
+# The download page names the portable ZIP. winscp.net's own links carry an expiring token
+# (cdn.winscp.net/...?secure=...,<expiry>), so the download is the publisher's SourceForge mirror,
+# whose /download URL is stable and redirects to the file.
 [track]
 provider = "chain"
-download = "${download_url}"
+download = "https://sourceforge.net/projects/winscp/files/WinSCP/${version}/WinSCP-${version}-Portable.zip/download"
 
 [[track.fetch]]
 url = "https://winscp.net/eng/downloads.php"
 match = 'WinSCP-(?P<version>\d+(?:\.\d+)+)-Portable\.zip\b(?!-)'
-headers = { User-Agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) gupkg-update-check/1", Accept = "text/html,application/xhtml+xml,*/*" }
-
-[[track.fetch]]
-url = "https://winscp.net/download/WinSCP-${version}-Portable.zip/download"
-match = 'href="(?P<download_url>https://cdn\.winscp\.net/files/WinSCP-${version}-Portable\.zip\?[^"]+)"'
 headers = { User-Agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) gupkg-update-check/1", Accept = "text/html,application/xhtml+xml,*/*" }
 
 # The publisher provides no checksum in a machine-readable place: no [source.checksum].

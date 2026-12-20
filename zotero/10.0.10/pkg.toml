@@ -1,0 +1,17 @@
+format = 2
+description = "Reference manager for collecting and citing research."
+project_url = "https://www.zotero.org/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10_x64_setup.exe"
+sha256 = "e26f719abf1d6a2eecd37cd9dad65e42430773c28a76ebe33a1b4ca0b789471e"
+sha256_from = "registry"
+
+[[prepare]]
+remove = ["$PLUGINSDIR", "uninstall.exe", "setup.exe"]
+
+[[shortcut]]
+name = "Zotero"
+target = "$App\\core\\zotero.exe"
+description = "Reference manager"
