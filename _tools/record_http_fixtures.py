@@ -97,7 +97,7 @@ def record_case(path: Path, system: System, *, write: bool = True, trackers: Pat
         mode = process_mode(logging)
         scope = make_scope(
             mode, Path(work), "record_http_fixtures",
-            merge_layers([default_layer(mode.value), Layer(LAYER_APP, {"schema": 4, "integration": {"integrate": "none"}})]), {}, system=logging,
+            merge_layers([default_layer(mode.value), Layer(LAYER_APP, {"schema": 5, "integration": {"integrate": "none"}})]), {}, system=logging,
         )
         environment = TrackEnvironment(logging, scope, client, work_dir=Path(work), directory=tracker_dir, package=document["tracker"])
         result = run_tracker(manifest, environment)

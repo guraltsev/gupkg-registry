@@ -57,7 +57,7 @@ def environment(system: FakeSystem, tmp_path: Path, *, package: str = "pkg") -> 
     """Return a ``TrackEnvironment`` over *system* with a client that never sleeps and ignores the process environment."""
     client = HttpClient(system, env={}, sleep=lambda seconds: None, cache_dir=tmp_path / "cache")
     mode = process_mode(system)
-    layer = Layer(LAYER_APP, {"schema": 4, "integration": {"integrate": "none"}})
+    layer = Layer(LAYER_APP, {"schema": 5, "integration": {"integrate": "none"}})
     scope = make_scope(mode, Path("scope-root"), "registry-tests", merge_layers([default_layer(mode.value), layer]), {}, system=system)
     return TrackEnvironment(system, scope, client, work_dir=tmp_path / "work", package=package)
 
