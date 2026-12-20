@@ -12,6 +12,12 @@ require = ["bin\\rsync.exe"]
 [[path]]
 value = "$App\\bin"
 
+# rsync starts the ssh that RSYNC_RSH names, else the first ssh on PATH, which is Windows' own: rsync's data stream
+# breaks over it ("Connection reset by peer"). The bundled Cygwin ssh works.
+[[env]]
+name = "RSYNC_RSH"
+value = "$App\\bin\\ssh.exe"
+
 [[shim]]
 name = "rsync"
 target = "$App\\bin\\rsync.exe"
