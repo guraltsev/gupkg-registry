@@ -1,0 +1,50 @@
+format = 2
+description = "Neomacs, a GPU-rendered text editor written in Rust that runs Emacs Lisp (work in progress)."
+project_url = "https://github.com/eval-exec/neomacs"
+modes = ["system", "user"]
+
+[track]
+provider = "github"
+repo = "eval-exec/neomacs"
+asset = "neomacs-${version}-x86_64-pc-windows-msvc.zip"
+
+[source]
+download_url = "${asset_url}"
+strip = 1
+require = ["neomacs.exe", "runneomacs.exe", "neomacsclient.exe", "neomacs.pdump"]
+
+# Neomacs would use GNU Emacs' ~/.emacs.d, and neomacsclient would contact the server of a running GNU
+# Emacs. The shims give both a folder of their own; an --init-directory or --server-file of the caller
+# comes later on the command line and wins. %USERPROFILE%, not ~: HOME is often unset outside a shell.
+[[shim]]
+name = "neomacs"
+target = "$App\\neomacs.exe"
+arguments = ["--init-directory=%USERPROFILE%\\.neomacs.d"]
+
+[[shim]]
+name = "runneomacs"
+target = "$App\\runneomacs.exe"
+type = "gui"
+arguments = ["--init-directory=%USERPROFILE%\\.neomacs.d"]
+
+[[shim]]
+name = "neomacsclient"
+target = "$App\\neomacsclient.exe"
+arguments = ["--server-file=%USERPROFILE%\\.neomacs.d\\server\\server"]
+
+# The shortcuts start the shim, so they use the same folder. The Windows executables carry no icon:
+# icons\neomacs.ico is made from the project's window-icon.svg.
+[[shortcut]]
+name = "Neomacs"
+target = "$Bin\\runneomacs.exe"
+working_dir = "%USERPROFILE%"
+icon_location = "$VersionRoot\\icons\\neomacs.ico,0"
+description = "Neomacs text editor"
+
+[[shortcut]]
+name = "Neomacs (debug init)"
+target = "$Bin\\runneomacs.exe"
+arguments = "--debug-init"
+working_dir = "%USERPROFILE%"
+icon_location = "$VersionRoot\\icons\\neomacs.ico,0"
+description = "Neomacs text editor (debug)"

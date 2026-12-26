@@ -1,0 +1,42 @@
+format = 2
+description = "Neomacs, a GPU-rendered text editor written in Rust that runs Emacs Lisp (work in progress)."
+project_url = "https://github.com/eval-exec/neomacs"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/eval-exec/neomacs/releases/download/v0.0.23/neomacs-0.0.23-x86_64-pc-windows-msvc.zip"
+sha256 = "b8fe4125da75084539c08cea0a156cb73d1fe6627554545bdeeecd57cf773ea0"
+sha256_from = "github-digest"
+strip = 1
+require = ["neomacs.exe", "runneomacs.exe", "neomacsclient.exe", "neomacs.pdump"]
+
+[[shortcut]]
+name = "Neomacs"
+target = "$Bin\\runneomacs.exe"
+working_dir = "%USERPROFILE%"
+icon_location = "$VersionRoot\\icons\\neomacs.ico,0"
+description = "Neomacs text editor"
+
+[[shortcut]]
+name = "Neomacs (debug init)"
+target = "$Bin\\runneomacs.exe"
+arguments = "--debug-init"
+working_dir = "%USERPROFILE%"
+icon_location = "$VersionRoot\\icons\\neomacs.ico,0"
+description = "Neomacs text editor (debug)"
+
+[[shim]]
+name = "neomacs"
+target = "$App\\neomacs.exe"
+arguments = ["--init-directory=%USERPROFILE%\\.neomacs.d"]
+
+[[shim]]
+name = "runneomacs"
+target = "$App\\runneomacs.exe"
+type = "gui"
+arguments = ["--init-directory=%USERPROFILE%\\.neomacs.d"]
+
+[[shim]]
+name = "neomacsclient"
+target = "$App\\neomacsclient.exe"
+arguments = ["--server-file=%USERPROFILE%\\.neomacs.d\\server\\server"]
