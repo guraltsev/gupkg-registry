@@ -1,0 +1,14 @@
+format = 2
+description = "Open-source scientific and technical publishing system."
+project_url = "https://quarto.org/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.10/quarto-1.11.10-win.zip"
+sha256 = "05675463bafefb53e0b7f8f1bf2ea52afe3231d77d966b5dc67bf9754ac4a1d8"
+sha256_from = "github-digest"
+require = ["bin/quarto.exe"]
+
+[[shim]]
+name = "quarto"
+target = "$App\\bin\\quarto.exe"

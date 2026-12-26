@@ -1,0 +1,19 @@
+format = 2
+description = "Advanced task manager showing handles and DLLs per process."
+project_url = "https://learn.microsoft.com/sysinternals/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://download.sysinternals.com/files/ProcessExplorer.zip"
+sha256 = "6de3a2e79344720eadb5751817d5eaa35b8fdd5541fbc25e08f21f69e3884a22"
+sha256_from = "registry"
+
+[[shortcut]]
+name = "Tools\\Process Explorer"
+target = "$App\\procexp64.exe"
+description = "Advanced task manager showing handles and DLLs per process."
+
+[[shim]]
+name = "procexp"
+target = "$App\\procexp64.exe"
+type = "gui"

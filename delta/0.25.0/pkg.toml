@@ -1,0 +1,15 @@
+format = 2
+description = "Syntax-highlighting pager for git, diff and grep output."
+project_url = "https://github.com/dandavison/delta"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/dandavison/delta/releases/download/0.25.0/delta-0.25.0-x86_64-pc-windows-msvc.zip"
+sha256 = "5f5a533507d1e201eff1653a08201a7abd2b04d7467cbf28531bca7520457dac"
+sha256_from = "github-digest"
+strip = 1
+require = ["delta.exe"]
+
+[[shim]]
+name = "delta"
+target = "$App\\delta.exe"

@@ -1,0 +1,14 @@
+format = 2
+description = "Dynamic mathematics software for geometry, algebra, and calculus."
+project_url = "https://www.geogebra.org/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://download.geogebra.org/installers/6.0/GeoGebra-Windows-Portable-6-0-940-0.zip"
+sha256 = "934c84dbe2940478f495199f974d5c5ceb7599317c940bae140a6debfed69278"
+sha256_from = "registry"
+
+[[shortcut]]
+name = "GeoGebra"
+target = "$App\\GeoGebra.exe"
+description = "Dynamic mathematics software"

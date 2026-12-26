@@ -1,0 +1,19 @@
+format = 2
+description = "Visual Studio Code editor with debugging, tasks, and version-control integration."
+project_url = "https://code.visualstudio.com/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://update.code.visualstudio.com/1.151.1/win32-x64-archive/stable"
+sha256 = "4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a"
+sha256_from = "registry"
+
+[[shortcut]]
+name = "VSCode"
+target = "$App\\Code.exe"
+description = "Visual Studio Code"
+
+[[shim]]
+name = "code"
+target = "$App\\Code.exe"
+type = "gui"

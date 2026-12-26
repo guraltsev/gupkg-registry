@@ -1,0 +1,25 @@
+format = 2
+description = "Markdown knowledge base and note-taking app."
+project_url = "https://obsidian.md/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.exe"
+sha256 = "7091e2cbb364120d9a217a63c9eb95e09998d19cd888d1a5dced8b6f461d7f4c"
+sha256_from = "github-digest"
+kind = "nsis"
+
+[[source.nested]]
+path = "$PLUGINSDIR/app-64.7z"
+dest = ""
+replace = true
+
+[[shortcut]]
+name = "Obsidian"
+target = "$App\\Obsidian.exe"
+description = "Markdown knowledge base"
+
+[[shim]]
+name = "obsidian"
+target = "$App\\Obsidian.exe"
+type = "gui"

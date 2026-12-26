@@ -1,0 +1,26 @@
+format = 2
+description = "Fast desktop launcher for opening apps, finding files, running system actions, and building workflows with plugins."
+project_url = "https://wox-launcher.github.io/Wox/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/Wox-launcher/Wox/releases/download/v2.5.4/wox-windows-amd64.exe"
+sha256 = "ed189eb96aae25ed312e8a3b2867af135db37431e31653356d42923d615b1ffa"
+sha256_from = "github-digest"
+kind = "exe"
+
+[[prepare]]
+
+[prepare.rename]
+from = "wox-windows-amd64.exe"
+to = "wox.exe"
+
+[[shortcut]]
+name = "Wox"
+target = "$App\\wox.exe"
+description = "Application launcher"
+
+[[shim]]
+name = "wox"
+target = "$App\\wox.exe"
+type = "gui"

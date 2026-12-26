@@ -1,0 +1,19 @@
+format = 2
+description = "Shows what runs automatically at startup and logon."
+project_url = "https://learn.microsoft.com/sysinternals/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://download.sysinternals.com/files/Autoruns.zip"
+sha256 = "986a89d58b44018deac4ea960575dc3a2b895b790e2c181219748898543455ad"
+sha256_from = "registry"
+
+[[shortcut]]
+name = "Tools\\Autoruns"
+target = "$App\\Autoruns64.exe"
+description = "Shows what runs automatically at startup and logon."
+
+[[shim]]
+name = "autoruns"
+target = "$App\\Autoruns64.exe"
+type = "gui"

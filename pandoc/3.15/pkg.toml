@@ -1,0 +1,17 @@
+format = 2
+description = "Universal markup converter."
+project_url = "https://pandoc.org/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-windows-x86_64.zip"
+sha256 = "e2a4ef90759932b574f4e4afcf624b7f8b9b14cbba8744e86266a9096d351247"
+sha256_from = "github-digest"
+
+[[source.extract]]
+src = "pandoc-*/"
+dest = ""
+
+[[shim]]
+name = "pandoc"
+target = "$App\\pandoc.exe"

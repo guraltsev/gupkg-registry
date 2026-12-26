@@ -1,0 +1,20 @@
+format = 2
+description = "An advanced and multi-platform BitTorrent client with a nice Qt user interface as well as a Web UI for remote control and an integrated search engine. qBittorrent aims to meet the needs of most users while using as little CPU and memory as possible."
+project_url = "https://www.qbittorrent.org/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://sourceforge.net/projects/qbittorrent/files/qbittorrent-win32/qbittorrent-5.3.2/qbittorrent_5.3.2_x64_setup.exe/download"
+sha256 = "be11da32eeaedba833c0c05a01f763f0528c41afd020addfdf0f5c9b8d2f0984"
+sha256_from = "registry"
+kind = "nsis"
+
+[[shortcut]]
+name = "Qbittorrent"
+target = "$App\\qbittorrent.exe"
+description = "Torrent client"
+
+[[shim]]
+name = "qbittorrent"
+target = "$App\\qbittorrent.exe"
+type = "gui"

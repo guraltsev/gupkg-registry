@@ -1,0 +1,23 @@
+format = 2
+description = "Windows automation and hotkey scripting language."
+project_url = "https://www.autohotkey.com/"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.35/AutoHotkey_2.0.35_setup.exe"
+sha256 = "f2ec36daffff4b3c27985700a9abe9936e1bd09031b2f30d2758bbae7ebdc7da"
+sha256_from = "github-digest"
+kind = "exe"
+require = ["Compiler/Ahk2Exe.exe"]
+
+[source.installer]
+run = ["/silent", "/installto", "$Stage"]
+
+[[shortcut]]
+name = "AutoHotkey\\Ahk2Exe"
+target = "$App\\Compiler\\Ahk2Exe.exe"
+description = "Compile AutoHotkey scripts"
+
+[[shim]]
+name = "ahk2exe"
+target = "$App\\Compiler\\Ahk2Exe.exe"

@@ -1,0 +1,20 @@
+format = 2
+description = "Web UI and orchestrator for restic backup."
+project_url = "https://github.com/garethgeorge/backrest"
+modes = ["system", "user"]
+
+[source]
+download_url = "https://github.com/garethgeorge/backrest/releases/download/v1.15.1/backrest_Windows_x86_64.zip"
+sha256 = "cca3a0ef3e306e39fc6089c24d94625d1231b00f21287e1524910c6187c509da"
+sha256_from = "github-digest"
+require = ["backrest.exe"]
+
+[[shortcut]]
+name = "BackRest"
+target = "$App\\backrest.exe"
+icon_location = "$App\\backrest.exe"
+
+[[shim]]
+name = "backrest"
+target = "$App\\backrest.exe"
+type = "gui"
