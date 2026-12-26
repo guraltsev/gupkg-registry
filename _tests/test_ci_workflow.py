@@ -63,7 +63,7 @@ def test_the_workflow_runs_no_test_of_gupkg_and_tells_each_step_that_runs_gupkg_
     running_gupkg_code = [step for step in steps if re.search(r"(?m)^        run: python (_tools/|-m pytest)", step)]
 
     assert len(running_gupkg_code) >= 3
-    assert [step.splitlines()[0] for step in running_gupkg_code if "GUPKG_REPO: ${{ github.workspace }}/gupkg" not in step] == []
+    assert [step.splitlines()[0] for step in running_gupkg_code if "GUPKG_REPO: ${{ github.workspace }}/_gupkg" not in step] == []
 
 
 def _run_blocks() -> list[str]:

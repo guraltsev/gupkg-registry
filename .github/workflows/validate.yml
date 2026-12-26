@@ -36,7 +36,7 @@ jobs:
         with:
           repository: guraltsev/gupkg
           ref: ${{ inputs.gupkg_ref || 'main' }}
-          path: gupkg
+          path: _gupkg
           persist-credentials: false
 
       - name: Explain a failed gupkg checkout
@@ -53,22 +53,22 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: gupkg/requirements-dev.txt
+          cache-dependency-path: _gupkg/requirements-dev.txt
 
       - name: Install the test dependencies
-        run: python -m pip install -r gupkg/requirements-dev.txt
+        run: python -m pip install -r _gupkg/requirements-dev.txt
 
       - name: Check every package (gupkg pkg check)
         run: python _tools/pkg_check.py --all
         env:
-          GUPKG_REPO: ${{ github.workspace }}/gupkg
+          GUPKG_REPO: ${{ github.workspace }}/_gupkg
 
       - name: Check the registry rules (hashes, fingerprints, launchers, hook notes)
         run: python _tools/registry_tool.py validate
         env:
-          GUPKG_REPO: ${{ github.workspace }}/gupkg
+          GUPKG_REPO: ${{ github.workspace }}/_gupkg
 
       - name: Registry tests (the packages, and every tracker against its recorded vendor responses)
         run: python -m pytest -q _tests
         env:
-          GUPKG_REPO: ${{ github.workspace }}/gupkg
+          GUPKG_REPO: ${{ github.workspace }}/_gupkg
