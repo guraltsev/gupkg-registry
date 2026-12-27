@@ -4,8 +4,8 @@ project_url = "https://xmake.io/"
 modes = ["system", "user"]
 
 [source]
-download_url = "https://github.com/xmake-io/xmake/releases/download/v3.1.2/xmake-master.win64.zip"
-sha256 = "79670300b9d3781e7d01d684537cbbaa9d7a9e37d5406842922d92327d3f6428"
+download_url = "https://github.com/xmake-io/xmake/releases/download/v3.1.2/xmake-v3.1.2.win64.zip"
+sha256 = "be1c5fd5abec08ac14004daca7bfb1ec6e1f2f2dea94877de8f44dc6e0aed1b1"
 sha256_from = "github-digest"
 
 [[source.extract]]

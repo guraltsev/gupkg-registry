@@ -6,7 +6,7 @@ modes = ["system", "user"]
 [track]
 provider = "github"
 repo = "xmake-io/xmake"
-asset = "xmake-master.win64.zip"
+asset = "xmake-v${version}.win64.zip"
 
 [source]
 download_url = "${asset_url}"

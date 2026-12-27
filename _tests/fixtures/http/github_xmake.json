@@ -6,8 +6,8 @@
  "origin": "recorded from the live sites on 2026-10-31 by _tools/record_http_fixtures.py",
  "expected": {
   "version": "3.1.2",
-  "download_url": "https://github.com/xmake-io/xmake/releases/download/v3.1.2/xmake-master.win64.zip",
-  "sha256": "4a18bc8f6171b5bf53d9f2cf1a6412e81d2ab4e7a9b0556d2111a2e1b402c5dc",
+  "download_url": "https://github.com/xmake-io/xmake/releases/download/v3.1.2/xmake-v3.1.2.win64.zip",
+  "sha256": "be1c5fd5abec08ac14004daca7bfb1ec6e1f2f2dea94877de8f44dc6e0aed1b1",
   "sha256_from": "github-digest"
  },
  "responses": [
