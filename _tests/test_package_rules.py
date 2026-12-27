@@ -37,6 +37,8 @@ PORTABLE_ONLY = (
     "serviwin-portable", "sqlitebrowser", "systeminformer-portable", "tixati", "vscode-portable", "winmerge-portable",
     "winscp-portable",
 )
+# Programs that always run as administrator and keep their settings beside themselves: system only, with a `[portable]` table.
+SYSTEM_WITH_DATA = ("bulkcrapuninstaller", "wumgr")
 SPECIAL_PACKAGES = ["qbittorrent", "zotero", "msys2", "gimp", "nano"]
 
 
@@ -52,12 +54,14 @@ def test_the_portable_only_packages_are_exactly_the_ones_named_here_and_each_say
 
     A package that is only offered as a portable copy (tixati, SumatraPDF-portable, sqlitebrowser, and the `-portable` twins of
     the ordinary packages) declares `modes = ["portable"]` and a `[portable]` table saying how it enters portable mode. Turning one
-    into an ordinary package, or making another package portable-only, is an explicit edit of `PORTABLE_ONLY`.
+    into an ordinary package, or making another package portable-only, is an explicit edit of `PORTABLE_ONLY`. The packages in
+    `SYSTEM_WITH_DATA` have the table too, but install only system-wide.
     """
     claimed = sorted(name for name in PACKAGES if "portable" in tracker_data(name)["modes"])
     tabled = sorted(name for name in PACKAGES if "portable" in tracker_data(name))
 
-    assert claimed == tabled == sorted(PORTABLE_ONLY)
+    assert claimed == sorted(PORTABLE_ONLY) and tabled == sorted((*PORTABLE_ONLY, *SYSTEM_WITH_DATA))
+    assert all(tracker_data(name)["modes"] == ["system"] for name in SYSTEM_WITH_DATA)
     assert {name: tracker_data(name)["modes"] for name in PORTABLE_ONLY} == {name: ["portable"] for name in PORTABLE_ONLY}
     assert all(tracker_data(name)["portable"] for name in PORTABLE_ONLY)
 

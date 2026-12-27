@@ -14,6 +14,7 @@ ones the application really writes.
 
 | Package | Declared | Evidence | Confidence |
 | --- | --- | --- | --- |
+| `bulkcrapuninstaller` | persist `BCUninstaller.settings` and, in `win-x64`, `BCUninstaller.log`, `CertCache.xml`, `InfoCache.xml`, `SteamHelper.log` | a real 6.3 install changed exactly these files; the ARM64 build may write its own in `win-arm64` | high for x64; a version change kept them in a test root, with stand-in files and without running the program |
 | `copyq-portable` | persist `config`; no `unins000.exe` step, so CopyQ selects its portable storage | upstream `src/platform/win/winplatform.cpp` `portableFolder()`: portable when the folder of `copyq.exe` is writable and holds no `unins000.exe`; settings, items and state in `<App>\config` | high for the selection rule; persist of `config` through a junction untested |
 | `crystaldiskinfo-portable` | persist `DiskInfo.ini` | upstream writes it beside the exe | medium-high |
 | `crystaldiskmark-portable` | persist `DiskMark.ini` (the 64-bit exe may use another name) | upstream writes it beside the exe | medium-high |
@@ -29,9 +30,11 @@ ones the application really writes.
 | `systeminformer-portable` | marker and persist `amd64/SystemInformer.exe.settings.xml` | upstream uses a settings file beside the exe | medium (the empty marker file is the least certain part) |
 | `tixati` | marker `tixati_portable_mode.txt`; no persist | the old package shipped the marker | marker high; nobody knows what else Tixati writes beside the exe, so its settings are lost on update until someone lists the files |
 | `vscode-portable` | persist `data` | a `data` folder beside `Code.exe` makes it portable | upstream high; how gupkg persists a folder named `data` inside `data` untested |
+| `wumgr` | persist `wumgr.ini` | a real 1.1 install changed exactly this file | high; a version change kept it in a test root, with a stand-in file and without running the program |
 | `winmerge-portable` | marker and persist `WinMerge.ini` | an ini beside the exe | medium-low (the exact file name is not confirmed) |
 | `winscp-portable` | marker and persist `WinSCP.ini` | WinSCP uses an ini beside the exe when one exists | medium-high |
 
-`sqlitebrowser` is portable-only (as in 0.17). `tixati` still declares only the marker: what else Tixati writes
+`sqlitebrowser` is portable-only (as in 0.17). `bulkcrapuninstaller` and `wumgr` always run as administrator, so they install system-wide
+and keep their settings in the system root (gupkg 1.1.24 or newer). `tixati` still declares only the marker: what else Tixati writes
 beside the program is unknown (nothing was invented), so its settings do not survive an update until someone
 runs it portable once and lists the new files in its `persist`.

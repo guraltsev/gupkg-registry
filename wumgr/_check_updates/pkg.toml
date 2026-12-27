@@ -1,7 +1,7 @@
 format = 2
 description = "Windows Update manager that controls update installation."
 project_url = "https://github.com/DavidXanatos/wumgr"
-modes = ["system", "user"]
+modes = ["system"]
 
 # The tag (v1.1) differs from the asset name (WuMgr_v1.1b.zip): select the asset by pattern.
 [track]
@@ -12,6 +12,10 @@ asset_pattern = 'WuMgr_v[\d.]+[a-z]?\.zip'
 # The GitHub asset digest is the checksum (found by the github provider).
 [source]
 download_url = "${asset_url}"
+
+# WuMgr runs as administrator and always keeps its settings in an ini beside the exe.
+[portable]
+persist = ["wumgr.ini"]
 
 [[shortcut]]
 name = "Tools\\WuMgr"
