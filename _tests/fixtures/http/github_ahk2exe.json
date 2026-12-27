@@ -1,0 +1,27 @@
+{
+ "case": "github_ahk2exe",
+ "tracker": "ahk2exe",
+ "provider": "github latest, exact asset, tag prefix",
+ "responses": [
+  {
+   "url": "https://api.github.com/repos/AutoHotkey/Ahk2Exe/releases/latest",
+   "method": "GET",
+   "status": 200,
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "etag": "W/\"43194f658eba33b0175d040448c1983323e343164918f9611a818dc45c1fa5b2\"",
+    "last-modified": "Thu, 19 Mar 2026 22:47:02 GMT",
+    "content-length": "3911"
+   },
+   "body": "{\"url\":\"https://api.github.com/repos/AutoHotkey/Ahk2Exe/releases/299189034\",\"assets_url\":\"https://api.github.com/repos/AutoHotkey/Ahk2Exe/releases/299189034/assets\",\"upload_url\":\"https://uploads.github.com/repos/AutoHotkey/Ahk2Exe/releases/299189034/assets{?name,label}\",\"html_url\":\"https://github.com/AutoHotkey/Ahk2Exe/releases/tag/Ahk2Exe1.1.37.02a2\",\"id\":299189034,\"author\":{\"login\":\"TAC109\",\"id\":49378716,\"node_id\":\"MDQ6VXNlcjQ5Mzc4NzE2\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/49378716?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/TAC109\",\"html_url\":\"https://github.com/TAC109\",\"followers_url\":\"https://api.github.com/users/TAC109/followers\",\"following_url\":\"https://api.github.com/users/TAC109/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/TAC109/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/TAC109/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/TAC109/subscriptions\",\"organizations_url\":\"https://api.github.com/users/TAC109/orgs\",\"repos_url\":\"https://api.github.com/users/TAC109/repos\",\"events_url\":\"https://api.github.com/users/TAC109/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/TAC109/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"node_id\":\"RE_kwDOACCYaM4R1UMq\",\"tag_name\":\"Ahk2Exe1.1.37.02a2\",\"target_commitish\":\"master\",\"name\":\"Ahk2Exe v1.1.37.02a2\",\"draft\":false,\"immutable\":false,\"prerelease\":false,\"created_at\":\"2026-03-18T02:17:31Z\",\"updated_at\":\"2026-03-19T22:47:02Z\",\"published_at\":\"2026-03-19T22:47:02Z\",\"assets\":[{\"url\":\"https://api.github.com/repos/AutoHotkey/Ahk2Exe/releases/assets/377518170\",\"id\":377518170,\"node_id\":\"RA_kwDOACCYaM4WgHha\",\"name\":\"Ahk2Exe1.1.37.02a2.zip\",\"label\":null,\"uploader\":{\"login\":\"TAC109\",\"id\":49378716,\"node_id\":\"MDQ6VXNlcjQ5Mzc4NzE2\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/49378716?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/TAC109\",\"html_url\":\"https://github.com/TAC109\",\"followers_url\":\"https://api.github.com/users/TAC109/followers\",\"following_url\":\"https://api.github.com/users/TAC109/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/TAC109/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/TAC109/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/TAC109/subscriptions\",\"organizations_url\":\"https://api.github.com/users/TAC109/orgs\",\"repos_url\":\"https://api.github.com/users/TAC109/repos\",\"events_url\":\"https://api.github.com/users/TAC109/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/TAC109/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"content_type\":\"application/x-zip-compressed\",\"state\":\"uploaded\",\"size\":462208,\"digest\":\"sha256:c29b8c3a5124850d79fc9e66e2ca79677c377d7f31631ad3022ba159c5d9e3be\",\"download_count\":470305,\"created_at\":\"2026-03-19T22:46:13Z\",\"updated_at\":\"2026-03-19T22:46:16Z\",\"browser_download_url\":\"https://github.com/AutoHotkey/Ahk2Exe/releases/download/Ahk2Exe1.1.37.02a2/Ahk2Exe1.1.37.02a2.zip\"}],\"tarball_url\":\"https://api.github.com/repos/AutoHotkey/Ahk2Exe/tarball/Ahk2Exe1.1.37.02a2\",\"zipball_url\":\"https://api.github.com/repos/AutoHotkey/Ahk2Exe/zipball/Ahk2Exe1.1.37.02a2\",\"body\":\"Ahk2Exe:\\r\\n- Correct compiler version in embedded script.\\r\\n- Make 'FileInstall' error message more accurate.\\r\\n- Speed up moving compiled .exe to destination.\\r\\n- Fix 'SetLanguage' directive and handle language 0.\\r\\n\\r\\nBinMod:\\r\\n- /ScriptGuard - improve security.\\r\\n\\r\\nSHA256 hashes:\\r\\nAhk2Exe.zip `c29b8c3a5124850d79fc9e66e2ca79677c377d7f31631ad3022ba159c5d9e3be`\\r\\nAhk2Exe.exe `e54a599b19baa5c1688849bbae7a9cf049eefccd4f704c67941b40da13a625b2`\\r\\n\\r\\n\",\"reactions\":{\"url\":\"https://api.github.com/repos/AutoHotkey/Ahk2Exe/releases/299189034/reactions\",\"total_count\":10,\"+1\":6,\"-1\":0,\"laugh\":0,\"hooray\":0,\"confused\":0,\"heart\":1,\"rocket\":3,\"eyes\":0}}"
+  }
+ ],
+ "recorded": "2026-12-27",
+ "origin": "recorded from the live sites on 2026-12-27 by _tools/record_http_fixtures.py",
+ "expected": {
+  "version": "1.1.37.02a2",
+  "download_url": "https://github.com/AutoHotkey/Ahk2Exe/releases/download/Ahk2Exe1.1.37.02a2/Ahk2Exe1.1.37.02a2.zip",
+  "sha256": "c29b8c3a5124850d79fc9e66e2ca79677c377d7f31631ad3022ba159c5d9e3be",
+  "sha256_from": "github-digest"
+ }
+}

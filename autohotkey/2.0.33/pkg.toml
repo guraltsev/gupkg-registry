@@ -4,20 +4,12 @@ project_url = "https://www.autohotkey.com/"
 modes = ["system", "user"]
 
 [source]
-download_url = "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.33/AutoHotkey_2.0.33_setup.exe"
-sha256 = "1c732251b7fa979f243b49223c1fbde510ebce4c2ec54e0f85fb1625368095d8"
+download_url = "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.33/AutoHotkey_2.0.33.zip"
+sha256 = "6764462eef507850500c372453841512da503d9bfdabe0130f8fb6ddc8af6b49"
 sha256_from = "github-digest"
-kind = "exe"
-require = ["Compiler/Ahk2Exe.exe"]
-
-[source.installer]
-run = ["/silent", "/installto", "$Stage"]
-
-[[shortcut]]
-name = "AutoHotkey\\Ahk2Exe"
-target = "$App\\Compiler\\Ahk2Exe.exe"
-description = "Compile AutoHotkey scripts"
+require = ["AutoHotkey64.exe"]
 
 [[shim]]
-name = "ahk2exe"
-target = "$App\\Compiler\\Ahk2Exe.exe"
+name = "autohotkey"
+target = "$App\\AutoHotkey64.exe"
+type = "gui"
