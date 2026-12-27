@@ -26,7 +26,8 @@ _registry.toml      format = 2, name, description, unpinned, [fingerprints] "<na
   default policy; versions whose vendor publishes none carry the registry's own hash.
 - Packages use the built-in services (providers, unpack kinds, `[[prepare]]`, `[source.checksum]`).
   Hook files (`pkg.local`) remain only where no service can express the package; each says
-  `Why no service: ...` in its docstring and the whole registry keeps at most 13. Today there are none.
+  `Why no service: ...` in its docstring and the whole registry keeps at most 13. Today there is one:
+  `autohotkey`, which adds its compiler from a second download.
 
 ## Tools
 

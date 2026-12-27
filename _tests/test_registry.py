@@ -25,8 +25,8 @@ DIRECTORIES = [path.parent.relative_to(REGISTRY_ROOT).as_posix() for path in MAN
 
 
 def test_the_registry_is_not_empty() -> None:
-    """There are 112 packages, so a glob that silently finds nothing cannot make the checks below pass."""
-    assert len({path.split("/")[0] for path in DIRECTORIES}) == 112
+    """There are 111 packages, so a glob that silently finds nothing cannot make the checks below pass."""
+    assert len({path.split("/")[0] for path in DIRECTORIES}) == 111
 
 
 @pytest.mark.parametrize("directory", [pytest.param(path, id=path) for path in DIRECTORIES])

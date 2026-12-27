@@ -1,10 +1,10 @@
 format = 2
-description = "Windows automation and hotkey scripting language."
+description = "Windows automation and hotkey scripting language, with the Ahk2Exe compiler."
 project_url = "https://www.autohotkey.com/"
 modes = ["system", "user"]
 
 # The release ZIP, not the setup program: the setup registers the folder it installs into (file association, uninstall entry,
-# Start Menu), which is gupkg's staging folder and is gone afterwards. Neither has the Ahk2Exe compiler: that is the package ahk2exe.
+# Start Menu), which is gupkg's staging folder and is gone afterwards. Neither has the Ahk2Exe compiler: the prepare step adds it.
 [track]
 provider = "github"
 repo = "AutoHotkey/AutoHotkey"
@@ -14,7 +14,21 @@ asset = "AutoHotkey_${version}.zip"
 download_url = "${asset_url}"
 require = ["AutoHotkey64.exe"]
 
+# The compiler has no default base file until one is saved in its window (Base File, then Save) or named with /base. Do not add
+# Compiler/AutoHotkeySC.bin for that: a program compiled from a .bin base does not run its script with AutoHotkey v2.
+[[prepare]]
+module = "pkg.local/add_ahk2exe.py"
+
+[[shortcut]]
+name = "AutoHotkey\\Ahk2Exe"
+target = "$App\\Compiler\\Ahk2Exe.exe"
+description = "Compile AutoHotkey scripts"
+
 [[shim]]
 name = "autohotkey"
 target = "$App\\AutoHotkey64.exe"
 type = "gui"
+
+[[shim]]
+name = "ahk2exe"
+target = "$App\\Compiler\\Ahk2Exe.exe"

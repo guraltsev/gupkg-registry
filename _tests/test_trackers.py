@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import tomllib
 from pathlib import Path
 
@@ -47,12 +48,15 @@ def read_case(case: Path) -> dict:
     return json.loads(case.read_text(encoding="utf-8"))
 
 
-def write_pinned(directory: Path, manifest, result):
-    """Render the pinned version a tracker found into ``directory/pinned/<version>/pkg.toml``; return that folder and the manifest."""
+def write_pinned(directory: Path, manifest, result, package: str | None = None):
+    """Render the pinned version a tracker found into ``directory/pinned/<version>/``, with the hooks of *package*; return that folder and the manifest."""
     pinned = render_pinned(manifest, result)
     folder = directory / "pinned" / result.version
     folder.mkdir(parents=True)
     (folder / "pkg.toml").write_text(manifest_to_toml(pinned), encoding="utf-8", newline="\n")
+    hooks = REGISTRY_ROOT / (package or "") / "_check_updates" / "pkg.local"
+    if package is not None and hooks.is_dir():
+        shutil.copytree(hooks, folder / "pkg.local", ignore=shutil.ignore_patterns("__pycache__"))
     return folder, pinned
 
 
@@ -87,7 +91,7 @@ def test_a_tracker_finds_its_version_and_download_in_the_vendors_responses(syste
     manifest = tracker_manifest(document["tracker"])
 
     result = run_tracker(manifest, environment(system, tmp_path, package=document["tracker"]))
-    folder, pinned = write_pinned(tmp_path, manifest, result)
+    folder, pinned = write_pinned(tmp_path, manifest, result, document["tracker"])
 
     assert result.version == expected["version"]
     assert pinned.source.download_url == expected["download_url"]
